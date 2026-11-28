@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vinay Chips</title>
+<style id="css">
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700;900&display=swap');
+body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+:root{--ink:#171717;--paper:#F2EFE8;--accent:#D8FF38;--on-accent:#171717;--mute:#5B5A53;--soft:#C9C9C3;--dot:#9DB81F}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #3B82F6;outline-offset:3px}
+.mono{font-family:'DM Mono',ui-monospace,monospace}
+.w{max-width:1280px;margin:0 auto;padding-left:max(clamp(20px,4vw,40px),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,4vw,40px),env(safe-area-inset-right,0px))}
+
+.top{background:var(--accent);color:var(--on-accent);text-align:center;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.dark{background:var(--ink);color:#fff;overflow:hidden}
+.hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-top:22px;padding-bottom:22px}
+.logo{font-weight:900;font-size:28px;letter-spacing:-.06em;line-height:.85;text-decoration:none;color:#fff;text-transform:lowercase}
+.logo i{color:var(--accent);font-style:normal}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 32px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.nav-a{color:#D9D9D4;text-decoration:none;padding:12px 0;display:inline-block}
+.nav-a:hover{color:var(--accent)}
+.cta{background:var(--accent);color:var(--on-accent);text-decoration:none;padding:13px 18px;font-weight:500;display:inline-block}
+.cta:hover,.btn-a:hover{filter:brightness(.93)}
+
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:56px 40px;padding-top:56px;padding-bottom:96px}
+.hcopy{flex:1 1 460px;min-width:0}
+.eyebrow{margin:0 0 24px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.hero h1{margin:0;font-weight:900;font-size:clamp(52px,9.5vw,124px);line-height:.84;letter-spacing:-.065em;text-transform:uppercase}
+.h1b{display:block;color:var(--accent)}
+.hdesc{margin:32px 0;font-size:20px;line-height:1.5;color:var(--soft);max-width:420px}
+.hdesc strong{color:#fff;font-weight:700}
+.hact{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-a{background:var(--accent);color:var(--on-accent);text-decoration:none;padding:17px 26px;font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;min-height:44px;display:inline-block}
+.btn-g{border:1px solid #6E6E69;color:#fff;text-decoration:none;padding:16px 24px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;min-height:44px;display:inline-block}
+.btn-g:hover{border-color:#fff}
+.hart{flex:1 1 360px;min-width:0;display:flex;align-items:center;justify-content:center;padding:60px 0}
+.orb{width:min(420px,78%);aspect-ratio:1;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;transform:rotate(-8deg);box-shadow:0 0 0 48px rgba(255,255,255,.045),0 0 0 96px rgba(255,255,255,.025)}
+.orb .slot{height:80%;transform:rotate(8deg)}
+
+.slot{position:relative;height:100%;aspect-ratio:3/4;max-width:100%}
+.slot img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 12px 8px rgba(0,0,0,.2))}
+.ph{width:100%;height:100%;border:2px dashed currentColor;background:repeating-linear-gradient(135deg,rgba(127,127,127,.12) 0 8px,transparent 8px 16px);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font:500 11px/1.5 'DM Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+
+.tick{background:var(--accent);color:var(--on-accent);overflow:hidden;white-space:nowrap;padding:14px 0;font:500 13px 'DM Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.track{display:inline-block;animation:tick 45s linear infinite}
+.track span{display:inline-block;padding-right:40px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+.sec{padding-top:96px;padding-bottom:104px}
+.sech{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:40px}
+.lab{margin:0 0 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.h2{margin:0;font-weight:900;font-size:clamp(44px,6vw,76px);line-height:.9;letter-spacing:-.06em;text-transform:uppercase}
+.h2:after{content:".";color:var(--dot)}
+.blurb{margin:0;max-width:260px;font-size:15px;line-height:1.5;color:var(--mute)}
+.empty{margin:0 0 24px;font-size:18px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{min-height:470px;padding:20px;display:flex;flex-direction:column;min-width:0;transition:transform .2s}
+.card:hover{transform:translateY(-5px)}
+.ctop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.badge{background:var(--ink);color:var(--accent);padding:4px 9px;font-weight:500}
+.dk .badge{background:var(--accent);color:var(--on-accent)}
+.pack{height:270px;display:flex;align-items:center;justify-content:center;margin:12px 0}
+.cbot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.card h3{margin:0;font-weight:900;font-size:24px;line-height:.95;letter-spacing:-.04em;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+.price{flex-shrink:0;text-align:right;line-height:1}
+.pv{font-size:26px;font-weight:500}
+.pu{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:5px}
+.note{margin:12px 0 0;font-size:14px;line-height:1.45}
+.buy{margin-top:16px;display:flex;align-items:center;justify-content:space-between;border:1px solid currentColor;color:inherit;text-decoration:none;padding:13px 14px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;min-height:44px;transition:background .15s,color .15s}
+.buy:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dk .buy{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.dk .buy:hover{background:#fff;color:var(--ink);border-color:#fff}
+
+.foot{background:var(--accent);color:var(--on-accent)}
+.fin{padding-top:64px;padding-bottom:32px}
+.fmain{display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px 32px;padding-bottom:48px}
+.fleft{flex:1 1 380px;min-width:0}
+.fbig{font-weight:900;font-size:clamp(48px,8vw,104px);line-height:.84;letter-spacing:-.065em;text-transform:uppercase}
+.fdesc{margin:28px 0 0;font-size:17px;line-height:1.5;max-width:380px}
+.fcols{display:flex;flex-wrap:wrap;gap:32px 56px}
+.fcol{display:flex;flex-direction:column;gap:12px}
+.fcol strong{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;margin-bottom:4px}
+.fa{font-size:15px;text-decoration:none}
+.fa:hover{text-decoration:underline;text-underline-offset:4px}
+.fbot{border-top:1px solid rgba(23,23,23,.35);padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.adm-link{background:none;border:0;padding:10px 0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;opacity:.7}
+.adm-link:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+
+/* admin */
+.adm body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0B0B0B;z-index:100}
+.abar{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:#0B0B0B;color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.abl,.abr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.abar button{background:transparent;color:#fff;border:1px solid #555;padding:9px 12px;font:inherit;letter-spacing:inherit;text-transform:inherit;min-height:40px}
+.abar button:hover:not(:disabled){border-color:#fff}
+.abar .tab.on{background:#fff;color:#0B0B0B;border-color:#fff}
+.abar .save{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:500}
+.abar button:disabled{opacity:.4;cursor:default}
+.astate{color:#B8B8B2;padding:0 6px}
+.adm .ed{outline:1px dashed rgba(127,127,127,.55);outline-offset:3px;cursor:text}
+.adm .ed:hover{outline-color:#3B82F6}
+.adm .ed:focus{outline:2px solid #3B82F6;background:rgba(255,255,255,.14)}
+.adm .ed:empty{display:inline-block;min-width:90px;min-height:1em}
+.adm .ed:empty:before{content:attr(data-ph);opacity:.55}
+.adm .slot{cursor:pointer}
+.slot-btn{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:6px 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.slot-rm{position:absolute;right:6px;top:6px;background:#fff;color:var(--ink);border:1px solid var(--ink);padding:4px 8px;font-size:11px;text-transform:uppercase}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tools button{background:rgba(255,255,255,.8);color:var(--ink);border:1px solid var(--ink);padding:7px 9px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;min-height:36px}
+.tools button:hover{background:#fff}
+.estrip{margin-top:12px;background:rgba(255,255,255,.8);color:var(--ink);padding:10px;display:grid;gap:8px;font-size:11px;letter-spacing:.04em}
+.estrip label,.panel label{display:grid;gap:4px;text-transform:uppercase;font-size:11px}
+.estrip .chk,.panel .chk{display:flex;align-items:center;gap:8px}
+.estrip input[type=url],.panel input[type=url],.panel input[type=text],.panel input[type=password]{width:100%;padding:9px;border:1px solid #999;background:#fff;color:var(--ink);font:13px 'DM Mono',ui-monospace,monospace;min-height:40px}
+.estrip input[type=color],.panel input[type=color]{width:56px;height:36px;padding:0;border:1px solid #999;background:#fff}
+input.bad{outline:2px solid #D7263D}
+.addtile{min-height:470px;border:2px dashed #9A988F;background:transparent;color:var(--mute);font:500 13px 'DM Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.addtile:hover{border-color:var(--ink);color:var(--ink)}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:#fff;color:var(--ink);z-index:80;overflow:auto;padding:max(20px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 40px 20px;box-shadow:-8px 0 30px rgba(0,0,0,.25);display:grid;gap:14px;align-content:start}
+.panel[hidden]{display:none}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.prow button{background:transparent;border:1px solid var(--ink);padding:8px 12px;font:12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase}
+.panel h4{margin:10px 0 0;font:500 12px 'DM Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.panel .hint{margin:0;font-size:12px;line-height:1.5;color:var(--mute)}
+.panel .go{background:var(--ink);color:#fff;border:0;padding:12px 16px;font:12px 'DM Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;min-height:44px}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;z-index:120;font-size:12px;letter-spacing:.04em;max-width:calc(100% - 32px);border:1px solid #555}
+.toast[hidden]{display:none}
+
+/* login */
+.lgw{background:var(--ink);color:#fff;padding:96px max(20px,env(safe-area-inset-right,0px)) 160px max(20px,env(safe-area-inset-left,0px));min-height:100%}
+.lgc{max-width:380px;margin:0 auto;display:grid;gap:16px}
+.lgk{margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.lgh{margin:0 0 8px;font-weight:900;font-size:44px;line-height:.95;letter-spacing:-.05em;text-transform:uppercase}
+.lgc label{display:grid;gap:6px;font:12px 'DM Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#D9D9D4}
+.lgc input{padding:13px;border:1px solid #6E6E69;background:#0B0B0B;color:#fff;font:16px 'DM Sans',system-ui,sans-serif;min-height:48px}
+.lerr{margin:0;min-height:1.2em;font-size:12px;color:#FF8A8A}
+.lgc .btn-a{border:0;width:100%;text-align:center;font-family:'DM Mono',ui-monospace,monospace}
+.lgback{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#B8B8B2}
+
+@media (prefers-reduced-motion:reduce){.track{animation:none}.card{transition:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script id="state" type="application/json">{"rev":0,"auth":null,"t":{"announce":"New in-store: Lemonade flavour / 79 Robux","logoA":"vinay","logoB":"chips","navProducts":"Products","navDisc":"Discontinued","navContact":"Contact us","heroEyebrow":"New in-store","heroTitle":"Lemonade","heroTitle2":"flavour.","heroDesc":"The newest packet on the shelf.","heroPrice":"Only 79 Robux!","heroBuy":"Buy now ↗","heroGhost":"All flavours","prodLabel":"Products","prodTitle":"Pick a packet","prodBlurb":"Seven flavours on sale, one still under wraps. Prices are in Robux.","discLabel":"Discontinued","discTitle":"Off the shelf","discBlurb":"Flavours that have left the shelf.","discEmpty":"Nothing has been discontinued yet.","robux":"Robux","newBadge":"New","discBadge":"Discontinued","footTitle1":"Stay","footTitle2":"crunchy.","footDesc":"Join the Discord server to stay notified about new flavours.","footExplore":"Explore","footProducts":"Products","footDisc":"Discontinued","footBack":"Back to top ↑","footTouch":"Get in touch","footDiscord":"Discord ↗","footContact":"Contact us ↗","copy":"© 2026 Vinay Chips","disclaimer":"Not affiliated with Roblox"},"l":{"heroBuy":"","discord":"","contact":""},"c":{"accent":"#D8FF38","ink":"#171717","paper":"#F2EFE8"},"img":{"hero":""},"products":[{"id":"p1","name":"Misala","price":"10","bg":"#E9A49C","img":"","link":"","note":"","cta":"Buy","new":false,"disc":false,"mystery":false},{"id":"p2","name":"Classic","price":"5","bg":"#F1C73B","img":"","link":"","note":"","cta":"Buy","new":false,"disc":false,"mystery":false},{"id":"p3","name":"Roast Marshmellow","price":"15","bg":"#E5B8D0","img":"","link":"","note":"","cta":"Buy","new":false,"disc":false,"mystery":false},{"id":"p4","name":"Sweet Cranberry","price":"30","bg":"#A99AE8","img":"","link":"","note":"","cta":"Buy","new":false,"disc":false,"mystery":false},{"id":"p5","name":"Chicken Ramen","price":"45","bg":"#E58B43","img":"","link":"","note":"","cta":"Buy","new":false,"disc":false,"mystery":false},{"id":"p6","name":"Fried Rice","price":"60","bg":"#8FCAC3","img":"","link":"","note":"","cta":"Buy","new":false,"disc":false,"mystery":false},{"id":"p7","name":"Lemonade","price":"79","bg":"#E4EF72","img":"","link":"","note":"","cta":"Buy","new":true,"disc":false,"mystery":false},{"id":"p8","name":"???","price":"","bg":"#171717","img":"","link":"","note":"Join the Discord server to stay notified!","cta":"Join the Discord","new":false,"disc":false,"mystery":true}]}</script>
+<script id="app">
+(function(){
+'use strict';
+var TITLE='Vinay Chips';
+var $=function(s){return document.querySelector(s)};
+var PUB=$('#state').textContent;
+var S=JSON.parse(PUB);
+function store(kind){return {get:function(k){try{return window[kind].getItem(k)}catch(e){return null}},set:function(k,v){try{window[kind].setItem(k,v)}catch(e){}},del:function(k){try{window[kind].removeItem(k)}catch(e){}}}}
+var ss=store('sessionStorage'), ls=store('localStorage');
+
+var ADM=ss.get('vc_adm')==='1', VIEW='home', PANEL=false, dirty=false, saving=false, IMGK=null, draftTimer=0, toastTimer=0;
+function loadDraft(){try{var d=JSON.parse(ls.get('vc_draft')||'null');if(d&&d.rev===S.rev&&d.s){S=d.s;dirty=true}}catch(e){}}
+if(ADM)loadDraft();
+
+var T=document.createElement('div');T.className='toast mono';T.setAttribute('role','status');T.hidden=true;document.body.appendChild(T);
+var FILE=document.createElement('input');FILE.type='file';FILE.accept='image/*';FILE.hidden=true;document.body.appendChild(FILE);
+function toast(m){T.textContent=m;T.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(function(){T.hidden=true},4200)}
+
+/* ---------- helpers ---------- */
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var pad=function(n){return String(n).padStart(2,'0')};
+function safeColor(c,d){return /^#[0-9a-f]{6}$/i.test(c||'')?c:(d||'#D8D8D2')}
+function lum(hex){var n=parseInt(safeColor(hex).slice(1),16);return ((n>>16&255)*299+(n>>8&255)*587+(n&255)*114)/255000}
+function find(id){return S.products.find(function(p){return p.id===id})}
+function getK(k){var a=k.split('.');if(a[0]==='p'){var p=find(a[1]);return p?p[a[2]]:''}return (S[a[0]]||{})[a[1]]}
+function setK(k,v){var a=k.split('.');if(a[0]==='p'){var p=find(a[1]);if(p)p[a[2]]=v}else{(S[a[0]]=S[a[0]]||{})[a[1]]=v}}
+function ed(k,cls,ph){return '<span class="ed'+(cls?' '+cls:'')+'" data-k="'+k+'" data-ph="'+esc(ph||'Click to edit')+'"'+(ADM?' contenteditable="true" spellcheck="false"':'')+'>'+esc(getK(k))+'</span>'}
+function ext(u){return /^https:\/\/[^\s"'<>]+$/i.test(u||'')?'href="'+esc(u)+'" target="_blank" rel="noopener noreferrer"':'href="#soon" data-soon="1"'}
+function A(cls,href,inner){return ADM?'<span class="'+cls+'">'+inner+'</span>':'<a class="'+cls+'" '+href+'>'+inner+'</a>'}
+function applyColors(){var r=document.documentElement.style,c=S.c||{};var ac=safeColor(c.accent,'#D8FF38');r.setProperty('--accent',ac);r.setProperty('--ink',safeColor(c.ink,'#171717'));r.setProperty('--paper',safeColor(c.paper,'#F2EFE8'));r.setProperty('--on-accent',lum(ac)>0.5?'#171717':'#FFFFFF')}
+
+/* ---------- views ---------- */
+function slot(k,alt){
+  var src=getK(k),inner=src?'<img src="'+esc(src)+'" alt="'+esc(alt)+'">':'<div class="ph"><span>Your packet image here</span></div>';
+  if(!ADM)return '<div class="slot">'+inner+'</div>';
+  return '<div class="slot" data-img="'+k+'" role="button" tabindex="0" aria-label="Upload image for '+esc(alt)+'">'+inner+'<span class="slot-btn mono">'+(src?'Replace image':'Upload image')+'</span>'+(src?'<button type="button" class="slot-rm mono" data-act="rmimg" data-k="'+k+'">Remove</button>':'')+'</div>';
+}
+function tools(p){var id=esc(p.id);return '<div class="tools mono"><button type="button" data-act="up" data-id="'+id+'" aria-label="Move earlier">&larr;</button><button type="button" data-act="down" data-id="'+id+'" aria-label="Move later">&rarr;</button><button type="button" data-act="tog" data-id="'+id+'">'+(p.disc?'Restore':'Discontinue')+'</button><button type="button" data-act="del" data-id="'+id+'">Delete</button></div>'}
+function strip(p){var id=p.id;return '<div class="estrip mono"><label>Buy link<input type="url" data-lk="p.'+id+'.link" value="'+esc(p.link||'')+'" placeholder="https://..."></label><label>Card colour<input type="color" data-ck="p.'+id+'.bg" value="'+safeColor(p.bg)+'"></label><label class="chk"><input type="checkbox" data-bk="p.'+id+'.new"'+(p.new?' checked':'')+'> New badge</label><label class="chk"><input type="checkbox" data-bk="p.'+id+'.mystery"'+(p.mystery?' checked':'')+'> Mystery (hides price)</label></div>'}
+function card(p,i,n){
+  var bg=safeColor(p.bg),dk=lum(bg)<0.5,fg=dk?'#FFFFFF':'#171717',K=function(f){return 'p.'+p.id+'.'+f};
+  var h='<article class="card'+(dk?' dk':'')+'" style="background:'+bg+';color:'+fg+'" data-id="'+esc(p.id)+'">';
+  if(ADM)h+=tools(p);
+  h+='<div class="ctop mono"><span>'+pad(i+1)+' / '+pad(n)+'</span>'+(p.disc?'<span class="badge">'+ed('t.discBadge')+'</span>':(p.new?'<span class="badge">'+ed('t.newBadge')+'</span>':''))+'</div>';
+  h+='<div class="pack">'+slot(K('img'),p.name)+'</div>';
+  h+='<div class="cbot"><h3>'+ed(K('name'),'','Name')+'</h3>'+(p.mystery?'':'<div class="price mono"><span class="pv">'+ed(K('price'),'','0')+'</span><span class="pu">'+ed('t.robux')+'</span></div>')+'</div>';
+  if(ADM||p.note)h+='<p class="note">'+ed(K('note'),'','Add a short line')+'</p>';
+  var url=p.link||(p.mystery?S.l.discord:'');
+  h+=A('buy mono',ext(url),'<span>'+ed(K('cta'),'','Button text')+'</span><span aria-hidden="true">&#8599;</span>');
+  if(ADM)h+=strip(p);
+  return h+'</article>';
+}
+function section(id,list,k){
+  var h='<main id="'+id+'" class="w sec"><div class="sech"><div><p class="mono lab">'+ed(k.l)+'</p><h2 class="h2">'+ed(k.t)+'</h2></div><p class="blurb">'+ed(k.b)+'</p></div>';
+  if(!list.length)h+='<p class="empty">'+ed(k.e)+'</p>';
+  h+='<div class="grid">'+list.map(function(p,i){return card(p,i,list.length)}).join('')+(ADM?'<button type="button" class="addtile mono" data-act="add">+ Add product</button>':'')+'</div></main>';
+  return h;
+}
+function header(){
+  return '<header class="w hdr">'+A('logo','href="#top"',ed('t.logoA')+'<i>.</i>'+ed('t.logoB'))+'<nav class="nav mono">'+A('nav-a','href="#products"',ed('t.navProducts'))+A('nav-a','href="#discontinued"',ed('t.navDisc'))+A('cta','href="#contact"',ed('t.navContact'))+'</nav></header>';
+}
+function hero(){
+  return '<section id="top" class="w hero"><div class="hcopy"><p class="mono eyebrow">'+ed('t.heroEyebrow')+'</p><h1>'+ed('t.heroTitle')+'<span class="h1b">'+ed('t.heroTitle2')+'</span></h1><p class="hdesc">'+ed('t.heroDesc')+' <strong>'+ed('t.heroPrice')+'</strong></p><div class="hact">'+A('btn-a mono',ext(S.l.heroBuy),ed('t.heroBuy'))+A('btn-g mono','href="#products"',ed('t.heroGhost'))+'</div></div><div class="hart"><div class="orb">'+slot('img.hero','Lemonade packet')+'</div></div></section>';
+}
+function ticker(list){
+  var one='<span>'+list.map(function(p){return esc(p.name)+(p.mystery?'':' '+esc(p.price)+' '+esc(S.t.robux))}).join(' &nbsp;/&nbsp; ')+'</span>';
+  return '<div class="tick" aria-hidden="true"><div class="track">'+one+one+'</div></div>';
+}
+function footer(){
+  return '<footer id="contact" class="foot"><div class="w fin"><div class="fmain"><div class="fleft"><div class="fbig">'+ed('t.footTitle1')+'<br>'+ed('t.footTitle2')+'</div><p class="fdesc">'+ed('t.footDesc')+'</p></div><div class="fcols"><div class="fcol"><strong class="mono">'+ed('t.footExplore')+'</strong>'+A('fa','href="#products"',ed('t.footProducts'))+A('fa','href="#discontinued"',ed('t.footDisc'))+A('fa','href="#top"',ed('t.footBack'))+'</div><div class="fcol"><strong class="mono">'+ed('t.footTouch')+'</strong>'+A('fa',ext(S.l.discord),ed('t.footDiscord'))+A('fa',ext(S.l.contact),ed('t.footContact'))+'</div></div></div><div class="fbot mono"><span>'+ed('t.copy')+'</span><span>'+ed('t.disclaimer')+'</span>'+(ADM?'':'<button type="button" class="adm-link" data-act="admin">Admin</button>')+'</div></div></footer>';
+}
+function bar(){
+  return '<div class="abar mono"><div class="abl"><strong>Admin</strong><button type="button" class="tab'+(VIEW==='home'?' on':'')+'" data-act="view" data-v="home">Home</button><button type="button" class="tab'+(VIEW==='disc'?' on':'')+'" data-act="view" data-v="disc">Discontinued</button></div><div class="abr"><span class="astate" id="a-state"></span><button type="button" data-act="panel">Site settings</button><button type="button" id="a-discard" data-act="discard">Discard</button><button type="button" class="save" id="a-save" data-act="save">Save &amp; publish</button><button type="button" data-act="logout">Log out</button></div></div>';
+}
+function panel(){
+  var c=S.c||{},l=S.l||{};
+  return '<aside class="panel" id="panel"'+(PANEL?'':' hidden')+' aria-label="Site settings"><div class="prow"><strong class="mono">Site settings</strong><button type="button" data-act="panel">Close</button></div>'
+  +'<h4>Links</h4><label>Hero buy button<input type="url" data-lk="l.heroBuy" value="'+esc(l.heroBuy)+'" placeholder="https://..."></label><label>Discord invite<input type="url" data-lk="l.discord" value="'+esc(l.discord)+'" placeholder="https://discord.gg/..."></label><label>Contact link<input type="url" data-lk="l.contact" value="'+esc(l.contact)+'" placeholder="https://..."></label><p class="hint">Each product has its own buy link on its card. Only https:// links are used.</p>'
+  +'<h4>Colours</h4><label>Accent<input type="color" data-ck="c.accent" value="'+safeColor(c.accent,'#D8FF38')+'"></label><label>Dark<input type="color" data-ck="c.ink" value="'+safeColor(c.ink,'#171717')+'"></label><label>Page background<input type="color" data-ck="c.paper" value="'+safeColor(c.paper,'#F2EFE8')+'"></label>'
+  +'<h4>GitHub</h4><label>Account<input type="text" data-gh="owner" value="'+esc(ghCfg().owner||'vinaychips')+'" autocomplete="off"></label><label>Repository<input type="text" data-gh="repo" value="'+esc(ghCfg().repo||'vinaychips.github.io')+'" autocomplete="off"></label><label>Branch<input type="text" data-gh="branch" value="'+esc(ghCfg().branch||'main')+'" autocomplete="off"></label><label>Access token<input type="password" data-gh="token" value="'+esc(ghCfg().token||'')+'" autocomplete="off"></label><button type="button" class="go" data-act="forget">Forget token</button><p class="hint">The token is kept only in this browser and is what lets Save &amp; publish update your site. Use a fine-grained token for this one repo with Contents: read and write.</p>'
+  +'<h4>Admin login</h4><label>Username<input type="text" id="pl-user" autocomplete="username" value="'+esc(S.auth?S.auth.user:'')+'"></label><label>New password<input type="password" id="pl-pw" autocomplete="new-password"></label><label>Confirm password<input type="password" id="pl-pw2" autocomplete="new-password"></label><button type="button" class="go" data-act="setlogin">Update login</button><p class="hint">This login only opens the editing tools. Saving to your site needs the GitHub token above, and that token is what really protects it.</p></aside>';
+}
+function loginView(){
+  var has=!!S.auth;
+  return '<div class="lgw"><form class="lgc" id="lgf"><p class="lgk mono">Vinay Chips / Admin</p><h1 class="lgh">'+(has?'Log in':'Create your admin login')+'</h1><label>Username<input id="lu" name="username" autocomplete="username" required></label><label>Password<input id="lp" name="password" type="password" autocomplete="'+(has?'current-password':'new-password')+'" required></label>'+(has?'':'<label>Confirm password<input id="lp2" type="password" autocomplete="new-password" required></label>')+'<p class="lerr" id="lerr" role="alert"></p><button class="btn-a mono" id="lgb" type="submit">'+(has?'Log in':'Create login')+'</button><a class="lgback mono" href="#top">Back to the site</a></form></div>';
+}
+function render(){
+  document.documentElement.classList.toggle('adm',ADM);
+  applyColors();
+  var root=$('#root');
+  if(VIEW==='login'){root.innerHTML=loginView();$('#lgf').addEventListener('submit',onLogin);return}
+  var live=S.products.filter(function(p){return !p.disc}),gone=S.products.filter(function(p){return p.disc});
+  var h=(ADM?bar():'')+'<div class="top mono">'+ed('t.announce')+'</div>';
+  if(VIEW==='home'){
+    h+='<div class="dark">'+header()+hero()+'</div>'+ticker(live)+section('products',live,{l:'t.prodLabel',t:'t.prodTitle',b:'t.prodBlurb',e:'t.discEmpty'});
+  }else{
+    h+='<div class="dark">'+header()+'</div>'+section('list',gone,{l:'t.discLabel',t:'t.discTitle',b:'t.discBlurb',e:'t.discEmpty'});
+  }
+  h+=footer()+(ADM?panel():'');
+  root.innerHTML=h;
+  syncBar();
+}
+function rerender(){var y=window.scrollY;render();window.scrollTo(0,y)}
+function syncBar(){var s=$('#a-state');if(!s)return;s.textContent=saving?'Publishing...':(dirty?'Unsaved changes':'All changes published');$('#a-save').disabled=!dirty||saving;$('#a-discard').disabled=!dirty||saving}
+
+/* ---------- routing ---------- */
+function route(){
+  var h=(location.hash||'').slice(1),v='home';
+  if(h==='discontinued')v='disc';
+  else if(h==='admin')v=ADM?'home':'login';
+  else if(h==='contact')v=(VIEW==='disc'||VIEW==='home')?VIEW:'home';
+  VIEW=v;render();
+  var el=(h&&h!=='admin'&&h!=='discontinued'&&h!=='top')?document.getElementById(h):null;
+  if(el)el.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+}
+function go(n){if(location.hash==='#'+n)route();else location.hash=n}
+window.addEventListener('hashchange',route);
+
+/* ---------- editing ---------- */
+function touch(){
+  dirty=true;syncBar();clearTimeout(draftTimer);
+  draftTimer=setTimeout(function(){try{ls.set('vc_draft',JSON.stringify({rev:S.rev,s:S}))}catch(e){}},700);
+}
+function move(id,d){
+  var i=S.products.findIndex(function(p){return p.id===id});if(i<0)return;
+  var disc=!!S.products[i].disc,j=i+d;
+  while(j>=0&&j<S.products.length&&!!S.products[j].disc!==disc)j+=d;
+  if(j<0||j>=S.products.length)return;
+  var t=S.products[i];S.products[i]=S.products[j];S.products[j]=t;touch();rerender();
+}
+function b64e(u){var s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+function b64d(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+async function pbk(pw,salt){
+  var key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  var bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64d(salt),iterations:150000},key,256);
+  return b64e(new Uint8Array(bits));
+}
+async function mkAuth(user,pw){var salt=b64e(crypto.getRandomValues(new Uint8Array(16)));return {user:user,salt:salt,hash:await pbk(pw,salt)}}
+function canCrypto(){return !!(window.crypto&&crypto.subtle&&crypto.getRandomValues)}
+function enter(){ADM=true;ss.set('vc_adm','1');loadDraft();go('top')}
+async function onLogin(ev){
+  ev.preventDefault();
+  var err=$('#lerr'),btn=$('#lgb'),u=$('#lu').value.trim(),p=$('#lp').value;err.textContent='';
+  if(!canCrypto()){err.textContent='Secure login is not available in this browser.';return}
+  btn.disabled=true;
+  try{
+    if(S.auth){
+      var ok=(u===S.auth.user)&&(await pbk(p,S.auth.salt)===S.auth.hash);
+      await new Promise(function(r){setTimeout(r,500)});
+      if(ok)enter();else err.textContent='Wrong username or password.';
+    }else{
+      var p2=$('#lp2').value;
+      if(u.length<3)err.textContent='Username needs at least 3 characters.';
+      else if(p.length<8)err.textContent='Password needs at least 8 characters.';
+      else if(p!==p2)err.textContent='Passwords do not match.';
+      else{var auth=await mkAuth(u,p);enter();S.auth=auth;touch();toast('Login created. Press Save & publish to keep it.')}
+    }
+  }catch(e){err.textContent='Something went wrong. Try again.'}
+  btn.disabled=false;
+}
+async function procImg(file){
+  var url=URL.createObjectURL(file),img=new Image();
+  await new Promise(function(res,rej){img.onload=res;img.onerror=function(){rej(new Error('Could not read that image.'))};img.src=url});
+  var d='',sizes=[900,720,560];
+  for(var i=0;i<sizes.length;i++){
+    var sc=Math.min(1,sizes[i]/Math.max(img.naturalWidth,img.naturalHeight)),w=Math.max(1,Math.round(img.naturalWidth*sc)),h=Math.max(1,Math.round(img.naturalHeight*sc));
+    var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+    d=c.toDataURL('image/webp',0.85);if(d.indexOf('data:image/webp')!==0)d=c.toDataURL('image/png');
+    if(d.length<=420000)break;
+  }
+  URL.revokeObjectURL(url);return d;
+}
+function buildDoc(){
+  var json=JSON.stringify(S).replace(/</g,'\\u003c');
+  var app=$('#app').textContent.replace(/^\n+|\n+$/g,'');
+  return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<title>'+TITLE+'</title>\n<style id="css">'+$('#css').textContent+'</style>\n</head>\n<body>\n<div id="root"></div>\n'
+    +'<scr'+'ipt id="state" type="application/json">'+json+'</scr'+'ipt>\n<scr'+'ipt id="app">\n'+app+'\n</scr'+'ipt>\n</body>\n</html>\n';
+}
+function ghCfg(){try{return JSON.parse(ls.get('vc_gh')||'{}')}catch(e){return {}}}
+function ghSet(k,v){var c=ghCfg();c[k]=v;ls.set('vc_gh',JSON.stringify(c))}
+function b64utf8(str){var u=new TextEncoder().encode(str),s='',CH=0x8000;for(var i=0;i<u.length;i+=CH)s+=String.fromCharCode.apply(null,u.subarray(i,i+CH));return btoa(s)}
+async function save(){
+  if(saving||!dirty)return;
+  var c=ghCfg(),owner=(c.owner||'vinaychips').trim(),repo=(c.repo||'vinaychips.github.io').trim(),branch=(c.branch||'main').trim(),token=(c.token||'').trim();
+  if(!token){PANEL=true;var pn=$('#panel');if(pn)pn.hidden=false;toast('Add your GitHub token in Site settings first.');return}
+  saving=true;syncBar();
+  var before=S.rev;
+  try{
+    S.rev=before+1;
+    var html=buildDoc();
+    var url='https://api.github.com/repos/'+encodeURIComponent(owner)+'/'+encodeURIComponent(repo)+'/contents/index.html';
+    var H={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+    var sha,g=await fetch(url+'?ref='+encodeURIComponent(branch),{headers:H});
+    if(g.status===200)sha=(await g.json()).sha;
+    else if(g.status!==404)throw {status:g.status};
+    var body={message:'Update site from admin panel',content:b64utf8(html),branch:branch};
+    if(sha)body.sha=sha;
+    var r=await fetch(url,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify(body)});
+    if(!r.ok)throw {status:r.status};
+    PUB=JSON.stringify(S);dirty=false;ls.del('vc_draft');
+    toast('Saved to GitHub. The live site updates in about a minute.');
+  }catch(e){
+    S.rev=before;var st=e&&e.status;
+    if(st===401)toast('GitHub rejected the token. It may be wrong or expired.');
+    else if(st===403||st===404)toast('The token cannot write to '+owner+'/'+repo+'. Check the names and that it has Contents: read and write.');
+    else if(st===409||st===422)toast('The file changed on GitHub meanwhile. Reload this page and try again.');
+    else toast('Could not reach GitHub. Check your connection and try again.');
+  }
+  saving=false;syncBar();
+}
+
+var acts={
+  admin:function(){if(ADM)go('top');else go('admin')},
+  view:function(b){go(b.dataset.v==='disc'?'discontinued':'top')},
+  panel:function(){PANEL=!PANEL;var p=$('#panel');if(p)p.hidden=!PANEL},
+  save:function(){return save()},
+  discard:function(){S=JSON.parse(PUB);dirty=false;ls.del('vc_draft');rerender();toast('Changes discarded.')},
+  logout:function(){ADM=false;PANEL=false;ss.del('vc_adm');S=JSON.parse(PUB);dirty=false;go('top')},
+  up:function(b){move(b.dataset.id,-1)},
+  down:function(b){move(b.dataset.id,1)},
+  tog:function(b){var p=find(b.dataset.id);if(!p)return;p.disc=!p.disc;touch();rerender();toast(p.disc?'Moved to Discontinued.':'Moved back to Products.')},
+  del:function(b){
+    if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Click again';setTimeout(function(){if(b.isConnected){delete b.dataset.arm;b.textContent='Delete'}},3000);return}
+    S.products=S.products.filter(function(p){return p.id!==b.dataset.id});touch();rerender();toast('Product deleted.');
+  },
+  add:function(){S.products.push({id:'p'+Date.now().toString(36),name:'New flavour',price:'0',bg:'#D8D8D2',img:'',link:'',note:'',cta:'Buy',new:false,disc:VIEW==='disc',mystery:false});touch();rerender();toast('Product added.')},
+  forget:function(){ghSet('token','');var i=$('[data-gh="token"]');if(i)i.value='';toast('Token removed from this browser.')},
+  rmimg:function(b){setK(b.dataset.k,'');touch();rerender()},
+  setlogin:async function(){
+    var u=$('#pl-user').value.trim(),p=$('#pl-pw').value,p2=$('#pl-pw2').value;
+    if(u.length<3)return toast('Username needs at least 3 characters.');
+    if(p.length<8)return toast('Password needs at least 8 characters.');
+    if(p!==p2)return toast('Passwords do not match.');
+    if(!canCrypto())return toast('Secure login is not available in this browser.');
+    S.auth=await mkAuth(u,p);touch();$('#pl-pw').value='';$('#pl-pw2').value='';toast('Login updated. Save & publish to keep it.');
+  }
+};
+
+document.addEventListener('click',function(e){
+  var act=e.target.closest('[data-act]');
+  if(act){e.preventDefault();var f=acts[act.dataset.act];if(f)Promise.resolve(f(act)).catch(function(){});return}
+  var sl=e.target.closest('[data-img]');
+  if(sl&&ADM){IMGK=sl.dataset.img;FILE.value='';FILE.click();return}
+  var a=e.target.closest('a');if(!a)return;
+  if(a.dataset.soon){e.preventDefault();toast('Link coming soon.');return}
+  var h=a.getAttribute('href')||'';
+  if(h.charAt(0)==='#'){e.preventDefault();var n=h.slice(1);if(location.hash==='#'+n)route();else location.hash=n}
+});
+document.addEventListener('keydown',function(e){
+  if(!ADM)return;
+  if(e.key==='Enter'&&e.target.matches&&e.target.matches('[contenteditable]')){e.preventDefault();e.target.blur();return}
+  var sl=e.target.closest&&e.target.closest('[data-img]');
+  if(sl&&e.target===sl&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sl.click()}
+});
+document.addEventListener('paste',function(e){
+  if(!ADM||!e.target.matches||!e.target.matches('[contenteditable]'))return;
+  e.preventDefault();
+  var tx=((e.clipboardData||window.clipboardData).getData('text/plain')||'').replace(/\s+/g,' ');
+  document.execCommand('insertText',false,tx);
+});
+document.addEventListener('input',function(e){
+  if(!ADM)return;var t=e.target;
+  if(t.matches('[data-k][contenteditable]')){setK(t.dataset.k,t.textContent);touch()}
+  else if(t.matches('[data-lk]')){var v=t.value.trim();setK(t.dataset.lk,v);t.classList.toggle('bad',!!v&&!/^https:\/\//i.test(v));touch()}
+  else if(t.matches('[data-gh]')){ghSet(t.dataset.gh,t.value)}
+  else if(t.matches('[data-ck^="c."]')){setK(t.dataset.ck,t.value);applyColors();touch()}
+});
+document.addEventListener('change',function(e){
+  if(!ADM)return;var t=e.target;
+  if(t.matches('[data-ck^="p."]')){setK(t.dataset.ck,t.value);touch();rerender()}
+  else if(t.matches('[data-bk]')){setK(t.dataset.bk,t.checked);touch();rerender()}
+});
+FILE.addEventListener('change',async function(){
+  var f=FILE.files&&FILE.files[0];if(!f||!IMGK)return;
+  var k=IMGK;IMGK=null;
+  try{var d=await procImg(f);setK(k,d);touch();rerender();toast('Image added.')}catch(err){toast(err&&err.message?err.message:'Could not use that image.')}
+});
+
+var msg=ss.get('vc_msg');if(msg){ss.del('vc_msg');setTimeout(function(){toast(msg)},400)}
+route();
+})();
+</script>
+</body>
+</html>
