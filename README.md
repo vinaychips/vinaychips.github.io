@@ -8,7 +8,7 @@ Looks like you've stumbled across the code behind the [Vinay Chips website](http
 
 **Vinay Chips** is a virtual chip business focused on bringing a simple and enjoyable way to buy, sell, and exchange virtual chips
 
-The website serves as the home of Vinay Chips, providing a place for visitors to explore available chip packages and learn more.
+The website serves as the home of Vinay Chips, providing a place for visitors to explore available chip packages and to learn more about us.
 
 ## 💻 About This Repository
 
