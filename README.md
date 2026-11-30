@@ -8,7 +8,7 @@ Looks like you've stumbled across the code behind the [Vinay Chips website](http
 
 **Vinay Chips** is a virtual chip business focused on bringing a simple and enjoyable way to buy, sell, and exchange virtual chips
 
-The website serves as the home of Vinay Chips, providing a place for visitors to explore available chip packages and learn more about the project.
+The website serves as the home of Vinay Chips, providing a place for visitors to explore available chip packages and learn more.
 
 ## 💻 About This Repository
 
@@ -27,7 +27,7 @@ The website is built using Claude AI.
 
 ## 📄 Disclaimer
 
-This is an independent project. Vinay Chips is a virtual business and is not affiliated with any other company or organisation.
+Vinay Chips was owned by **Seltinitlitify Corporation** from its establishment in 2024 until its temporary shutdown in early 2026. Following the dissolution of Seltinitlitify Corporation in late 2026, Vinay Chips was relaunched as an independent company, operating separately from its former parent corporation.
 
 ---
 
