@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Discounts December | Vinay Chips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171717;--paper:#F2EFE8;--accent:#D8FF38;--on-accent:#171717;--mute:#5B5A53;--soft:#C9C9C3;--tile:#E4E0D5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.4 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #3B82F6;outline-offset:3px}
+.mono{font-family:'DM Mono',ui-monospace,monospace}
+.w{max-width:1280px;margin:0 auto;padding-left:max(clamp(20px,4vw,40px),env(safe-area-inset-left,0px));padding-right:max(clamp(20px,4vw,40px),env(safe-area-inset-right,0px))}
+
+.top{background:var(--accent);color:var(--on-accent);text-align:center;padding:10px 16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.dark{background:var(--ink);color:#fff;overflow:hidden}
+.hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-top:22px;padding-bottom:22px}
+.logo{font-weight:900;font-size:28px;letter-spacing:-.06em;line-height:.85;text-decoration:none;color:#fff;text-transform:lowercase}
+.logo i{color:var(--accent);font-style:normal}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 32px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.nav-a{color:#D9D9D4;text-decoration:none;padding:12px 0;display:inline-block}
+.nav-a:hover{color:var(--accent)}
+.nav-a.on{color:var(--accent);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.cta{background:var(--accent);color:var(--on-accent);text-decoration:none;padding:13px 18px;font-weight:500;display:inline-block}
+.cta:hover,.btn-a:hover{filter:brightness(.93)}
+
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px 40px;padding-top:48px;padding-bottom:88px}
+.hcopy{flex:1 1 440px;min-width:0}
+.eyebrow{margin:0 0 22px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.h1{margin:0;font-weight:900;font-size:clamp(44px,7.4vw,104px);line-height:.88;letter-spacing:-.06em;text-transform:uppercase;text-wrap:balance;overflow-wrap:anywhere}
+.hdesc{margin:28px 0 0;font-size:19px;line-height:1.5;color:var(--soft);max-width:440px}
+.cd{margin:28px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.cdn{background:var(--accent);color:var(--on-accent);padding:8px 12px;font-weight:500;font-size:20px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.hact{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn-a{background:var(--accent);color:var(--on-accent);text-decoration:none;padding:17px 26px;font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;min-height:44px;display:inline-block}
+.btn-g{border:1px solid #6E6E69;color:#fff;text-decoration:none;padding:16px 24px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;min-height:44px;display:inline-block}
+.btn-g:hover{border-color:#fff}
+.prev{background:#3B82F6;color:#fff;padding:10px max(16px,env(safe-area-inset-left,0px));font-size:12px;letter-spacing:.06em;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center}
+.prev button{background:#fff;color:#0B0B0B;border:0;padding:7px 10px;font:inherit;letter-spacing:inherit;text-transform:inherit;min-height:34px}
+
+.hdeal{flex:1 1 380px;min-width:0}
+.dgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.dgrid.one{grid-template-columns:minmax(0,320px)}
+.mini{position:relative;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.mimg{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center}
+.mimg img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 8px rgba(0,0,0,.2))}
+.mph{width:100%;height:100%;border:2px dashed currentColor;opacity:.5;display:flex;align-items:center;justify-content:center;font:500 11px 'DM Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;text-align:center;padding:8px}
+.mname{font-weight:900;font-size:19px;line-height:.95;letter-spacing:-.04em;text-transform:uppercase;overflow-wrap:anywhere}
+.mprice{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:15px}
+.mprice s{opacity:.6}
+.mprice b{font-size:22px;font-weight:500}
+.mtag{position:absolute;left:10px;top:10px;background:var(--ink);color:var(--accent);padding:4px 8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;z-index:1}
+.combo{margin-top:12px;border:1px dashed #6E6E69;padding:14px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.combo b{color:var(--accent);font-size:26px;font-weight:500}
+.combo s{opacity:.6}
+
+.sec{padding-top:88px;padding-bottom:96px}
+.sech{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:36px}
+.lab{margin:0 0 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.h2{margin:0;font-weight:900;font-size:clamp(40px,5.6vw,72px);line-height:.9;letter-spacing:-.06em;text-transform:uppercase}
+.blurb{margin:0;max-width:300px;font-size:15px;line-height:1.5;color:var(--mute)}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{min-height:220px;padding:18px;display:flex;flex-direction:column;gap:14px;background:var(--tile);min-width:0}
+.thead{display:flex;align-items:flex-start;gap:10px}
+.tnum{font-weight:900;font-size:56px;line-height:.8;letter-spacing:-.06em}
+.tmeta{font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.5;padding-top:2px}
+.pill{margin-left:auto;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;padding:3px 8px}
+.tt{margin:0;font-weight:900;font-size:22px;line-height:.98;letter-spacing:-.04em;text-transform:uppercase;overflow-wrap:anywhere}
+.tsub{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.tq{font-weight:900;font-size:72px;line-height:.8}
+.st-past{color:var(--mute)}
+.st-now{background:var(--accent);color:var(--on-accent);box-shadow:inset 0 0 0 3px var(--ink)}
+.st-next{background:var(--ink) repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 8px,transparent 8px 16px);color:#fff}
+.tbtns{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.tbtns button{background:rgba(255,255,255,.85);color:var(--ink);border:1px solid var(--ink);padding:8px 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;min-height:38px}
+.tbtns button:hover{background:#fff}
+
+.foot{background:var(--accent);color:var(--on-accent)}
+.fin{padding-top:64px;padding-bottom:32px}
+.fmain{display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px 32px;padding-bottom:48px}
+.fbig{font-weight:900;font-size:clamp(48px,8vw,104px);line-height:.84;letter-spacing:-.065em;text-transform:uppercase}
+.fcols{display:flex;flex-wrap:wrap;gap:32px 56px}
+.fcol{display:flex;flex-direction:column;gap:12px}
+.fcol strong{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;margin-bottom:4px}
+.fa{font-size:15px;text-decoration:none}
+.fa:hover{text-decoration:underline;text-underline-offset:4px}
+.fbot{border-top:1px solid rgba(23,23,23,.35);padding-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.fbot a{padding:10px 0;display:inline-block;opacity:.75}
+.fbot a:hover{opacity:1}
+
+.abar{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:#0B0B0B;color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.abl,.abr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.abar button,.abar a{background:transparent;color:#fff;border:1px solid #555;padding:9px 12px;font:inherit;letter-spacing:inherit;text-transform:inherit;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.abar button:hover:not(:disabled),.abar a:hover{border-color:#fff}
+.abar .save{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:500}
+.abar button:disabled{opacity:.4;cursor:default}
+.astate{color:#B8B8B2;padding:0 6px}
+.panel{position:fixed;top:var(--barh,0px);right:0;bottom:0;width:min(400px,100%);background:#fff;color:var(--ink);z-index:80;overflow:auto;padding:20px max(20px,env(safe-area-inset-right,0px)) 40px 20px;box-shadow:-8px 0 30px rgba(0,0,0,.25);display:grid;gap:14px;align-content:start}
+.panel[hidden]{display:none}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.prow button{background:transparent;border:1px solid var(--ink);padding:8px 12px;font:12px 'DM Mono',ui-monospace,monospace;text-transform:uppercase}
+.panel h4{margin:10px 0 0;font:500 12px 'DM Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.panel label{display:grid;gap:4px;text-transform:uppercase;font:500 11px 'DM Mono',ui-monospace,monospace;letter-spacing:.04em}
+.panel input[type=text],.panel input[type=number],.panel input[type=date],.panel select{width:100%;padding:9px;border:1px solid #999;background:#fff;color:var(--ink);font:14px 'DM Sans',system-ui,sans-serif;min-height:42px;text-transform:none;letter-spacing:0}
+.panel .chk{display:flex;align-items:center;gap:10px;text-transform:none;font:15px 'DM Sans',system-ui,sans-serif;letter-spacing:0;min-height:36px}
+.panel .chk input{width:20px;height:20px}
+.panel .hint{margin:0;font-size:12px;line-height:1.5;color:var(--mute)}
+.panel .go{background:var(--ink);color:#fff;border:0;padding:12px 16px;font:12px 'DM Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;min-height:44px}
+.panel .go.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.panel input.bad{outline:2px solid #D7263D}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;z-index:120;font-size:12px;letter-spacing:.04em;max-width:calc(100% - 32px);border:1px solid #555}
+.toast[hidden]{display:none}
+.load{padding:120px 20px;text-align:center;color:var(--mute);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="view"><p class="load mono">Loading deals...</p></div>
+<aside id="panel" class="panel" hidden aria-label="Editor"></aside>
+<div id="toast" class="toast mono" role="status" hidden></div>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+function store(kind){return {get:function(k){try{return window[kind].getItem(k)}catch(e){return null}},set:function(k,v){try{window[kind].setItem(k,v)}catch(e){}},del:function(k){try{window[kind].removeItem(k)}catch(e){}}}}
+var ss=store('sessionStorage'),ls=store('localStorage');
+var ADM=ss.get('vc_adm')==='1';
+var DEF={rev:0,title:'Discounts December',blurb:'A new deal every day. Come back daily to unlock the next one.',bannerText:'Discounts December is On! Click here to see it',start:'2026-12-16',end:'2026-12-31',tz:'Europe/London',unit:'Robux',days:{}};
+var D=clone(DEF),PUBD=JSON.stringify(D);
+var SITE={products:[],c:{},t:{}};
+try{var cachedC=JSON.parse(ls.get('vc_theme')||'null');if(cachedC&&typeof cachedC==='object')SITE.c=cachedC}catch(e){}
+var dirty=false,saving=false,PANEL=null,PREVIEW=null,loaded=false,armFill=false,toastTimer=0,draftTimer=0,renderedDay='',tick=0;
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function toast(m){var t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.hidden=true},5200)}
+
+/* ---------- deal types ---------- */
+var TYPES=[
+ {k:'percent_item',n:'% off specific items',f:['pct'],items:'many'},
+ {k:'percent_all',n:'% off everything',f:['pct'],items:'none'},
+ {k:'bogo',n:'Buy one, get one free',f:[],items:'many',any:true},
+ {k:'bundle',n:'Item + item for a set price',f:['price'],items:'many'},
+ {k:'amount_off',n:'Amount off specific items',f:['amt'],items:'many'},
+ {k:'multibuy',n:'Buy some, get some free',f:['buy','free'],items:'many',any:true},
+ {k:'flat_price',n:'Fixed price (flash sale)',f:['price'],items:'many'},
+ {k:'spend_free',n:'Spend X, get an item free',f:['spend'],items:'one'}
+];
+var FL={pct:'Percent off',amt:'Amount off',price:'Price',buy:'Customer buys',free:'Customer gets free',spend:'Spend at least'};
+var DV={pct:20,amt:5,price:'',buy:2,free:1,spend:50};
+function typeOf(k){return TYPES.filter(function(t){return t.k===k})[0]}
+
+/* ---------- dates ---------- */
+function validTz(z){try{new Intl.DateTimeFormat('en-CA',{timeZone:z});return true}catch(e){return false}}
+function tzOf(){return validTz(D.tz)?D.tz:'Europe/London'}
+function ymd(date){return new Intl.DateTimeFormat('en-CA',{timeZone:tzOf(),year:'numeric',month:'2-digit',day:'2-digit'}).format(date)}
+function nowYmd(){return ymd(new Date())}
+function secsLeft(){var m={};new Intl.DateTimeFormat('en-GB',{timeZone:tzOf(),hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){m[x.type]=+x.value});return 86400-(m.hour*3600+m.minute*60+m.second)}
+function isYmd(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||'')&&!isNaN(Date.parse(s+'T00:00:00Z'))}
+function addDays(s,n){var a=s.split('-');return new Date(Date.UTC(+a[0],+a[1]-1,+a[2]+n)).toISOString().slice(0,10)}
+function diffDays(a,b){return Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/864e5)}
+function label(s){return new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})}
+function dayList(){var out=[];if(!isYmd(D.start)||!isYmd(D.end))return out;var n=diffDays(D.start,D.end);if(n<0||n>90)return out;for(var i=0;i<=n;i++)out.push(addDays(D.start,i));return out}
+var pad=function(n){return String(n).padStart(2,'0')};
+function hms(s){return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60)}
+
+/* ---------- colours and products ---------- */
+function safeColor(c,d){return /^#[0-9a-f]{6}$/i.test(c||'')?c:(d||'#D8D8D2')}
+function lum(h){var n=parseInt(safeColor(h).slice(1),16);return((n>>16&255)*299+(n>>8&255)*587+(n&255)*114)/255000}
+function applyColors(){var r=document.documentElement.style,c=SITE.c||{},ac=safeColor(c.accent,'#D8FF38');r.setProperty('--accent',ac);r.setProperty('--ink',safeColor(c.ink,'#171717'));r.setProperty('--paper',safeColor(c.paper,'#F2EFE8'));r.setProperty('--on-accent',lum(ac)>0.5?'#171717':'#FFFFFF')}
+function shop(){return SITE.products.filter(function(p){return !p.disc&&!p.mystery})}
+function P(id){return SITE.products.filter(function(p){return p.id===id})[0]}
+function pnum(p){var n=parseFloat(p&&p.price);return isFinite(n)?n:null}
+function sym(){return /^[£$€]$/.test((D.unit||'').trim())}
+function rnd(n){return sym()?Math.round(n*100)/100:Math.round(n)}
+function fmt(n){if(n==null||isNaN(n))return '';var v=Math.round(n*100)/100,s=(v%1===0)?String(v):v.toFixed(2),u=(D.unit||'').trim();return sym()?u+s:s+(u?' '+u:'')}
+function imgOk(u){return /^(data:image\/|https:\/\/)/i.test(u||'')}
+function linkOk(u){return /^https:\/\/[^\s"'<>]+$/i.test(u||'')}
+function T(k,d){return (SITE.t&&SITE.t[k])||d}
+
+/* ---------- deals ---------- */
+function itemsOf(d){return (d.items||[]).map(P).filter(Boolean)}
+function listNames(a){if(!a.length)return '';if(a.length===1)return a[0];if(a.length>3)return a.length+' flavours';return a.slice(0,-1).join(', ')+' & '+a[a.length-1]}
+function nm(d){return listNames(itemsOf(d).map(function(p){return p.name}))}
+function titleOf(d){
+  if(!d||!d.type)return '';
+  if(d.title&&String(d.title).trim())return String(d.title).trim();
+  var n=nm(d),pct=+d.pct||0,its=itemsOf(d);
+  switch(d.type){
+    case 'percent_item':return pct+'% off '+(n||'selected items');
+    case 'percent_all':return pct+'% off everything';
+    case 'bogo':return n?'Buy one get one free on '+n:'Buy one, get one free';
+    case 'bundle':return (its.map(function(p){return p.name}).join(' + ')||'Bundle')+' for '+fmt(+d.price||0);
+    case 'amount_off':return fmt(+d.amt||0)+' off '+(n||'selected items');
+    case 'multibuy':return 'Buy '+(+d.buy||1)+', get '+(+d.free||1)+' free'+(n?' on '+n:'');
+    case 'flat_price':return (n||'Selected items')+' for '+fmt(+d.price||0)+(its.length>1?' each':'');
+    case 'spend_free':return 'Spend '+fmt(+d.spend||0)+', get '+(its[0]?'a free '+its[0].name:'a free item');
+  }
+  return '';
+}
+function viewOf(d){
+  var its=itemsOf(d),pct=+d.pct||0,v={title:titleOf(d),lines:[],combo:null};
+  var add=function(p,now,tag){v.lines.push({p:p,was:pnum(p),now:now,tag:tag})};
+  var scope=function(){return its.length?its:shop()};
+  switch(d.type){
+    case 'percent_item':its.forEach(function(p){var w=pnum(p);add(p,w==null?null:rnd(w*(100-pct)/100),'-'+pct+'%')});break;
+    case 'percent_all':shop().forEach(function(p){var w=pnum(p);add(p,w==null?null:rnd(w*(100-pct)/100),'-'+pct+'%')});break;
+    case 'bogo':scope().forEach(function(p){add(p,pnum(p),'2 for 1')});break;
+    case 'bundle':var sum=0,ok=true;its.forEach(function(p){var w=pnum(p);if(w==null)ok=false;else sum+=w;add(p,w,'Bundle')});if(its.length)v.combo={was:ok?sum:null,now:+d.price||0};break;
+    case 'amount_off':its.forEach(function(p){var w=pnum(p);add(p,w==null?null:Math.max(0,rnd(w-(+d.amt||0))),'-'+fmt(+d.amt||0))});break;
+    case 'multibuy':scope().forEach(function(p){add(p,pnum(p),'Buy '+(+d.buy||1)+' get '+(+d.free||1))});break;
+    case 'flat_price':its.forEach(function(p){add(p,+d.price||0,'Sale')});break;
+    case 'spend_free':its.slice(0,1).forEach(function(p){add(p,0,'Free')});break;
+  }
+  return v;
+}
+function priceHTML(l){
+  if(l.now===0)return '<b>FREE</b>';
+  if(l.now==null)return l.was!=null?'<b>'+esc(fmt(l.was))+'</b>':'';
+  if(l.was!=null&&l.now<l.was)return '<s>'+esc(fmt(l.was))+'</s><b>'+esc(fmt(l.now))+'</b>';
+  return '<b>'+esc(fmt(l.now))+'</b>';
+}
+function mini(l){
+  var p=l.p,bg=safeColor(p.bg),fg=lum(bg)<0.5?'#FFFFFF':'#171717';
+  return '<div class="mini" style="background:'+bg+';color:'+fg+'"><span class="mtag mono">'+esc(l.tag)+'</span><div class="mimg">'+(imgOk(p.img)?'<img src="'+esc(p.img)+'" alt="'+esc(p.name)+'">':'<div class="mph"><span>No image yet</span></div>')+'</div><div class="mname">'+esc(p.name)+'</div><div class="mprice mono">'+priceHTML(l)+'</div></div>';
+}
+
+/* ---------- views ---------- */
+function header(){
+  return '<header class="w hdr"><a class="logo" href="index.html">'+esc(T('logoA','vinay'))+'<i>.</i>'+esc(T('logoB','chips'))+'</a><nav class="nav mono"><a class="nav-a" href="index.html#products">'+esc(T('navProducts','Products'))+'</a><a class="nav-a" href="index.html#discontinued">'+esc(T('navDisc','Discontinued'))+'</a><a class="nav-a on" href="discounts.html" aria-current="page">'+esc(D.title)+'</a><a class="cta" href="index.html#contact">'+esc(T('navContact','Contact us'))+'</a></nav></header>';
+}
+function hero(shown,today,days){
+  var eyebrow,head,desc,lines=[],combo=null,href='index.html#products',cd=false,deal=null;
+  if(!days.length){eyebrow='Not set up yet';head='No dates yet';desc='Pick a start and end date in Schedule settings.'}
+  else if(shown<D.start){eyebrow='Coming soon';head='Starts '+label(D.start);desc=D.blurb}
+  else if(shown>D.end){eyebrow='Finished';head='That is a wrap';desc=D.title+' has finished. Thanks for snacking with us.'}
+  else{
+    deal=D.days[shown];
+    var n=diffDays(D.start,shown)+1;
+    eyebrow=D.title+' / day '+n+' of '+days.length;
+    if(deal&&deal.type){var v=viewOf(deal);head=v.title;desc=deal.note||'Today only. Gone at midnight.';lines=v.lines;combo=v.combo;cd=!PREVIEW;if(lines[0]&&linkOk(lines[0].p.link))href=lines[0].p.link}
+    else{head='No deal today';desc='Check back tomorrow for the next one.';cd=!PREVIEW}
+  }
+  var grid=lines.length?'<div class="dgrid'+(lines.length===1?' one':'')+'">'+lines.map(mini).join('')+'</div>':'';
+  if(combo)grid+='<div class="combo mono"><span>Together</span>'+(combo.was!=null&&combo.now<combo.was?'<s>'+esc(fmt(combo.was))+'</s>':'')+'<b>'+esc(fmt(combo.now))+'</b></div>';
+  var banner=PREVIEW?'<div class="prev mono"><span>Previewing '+esc(label(PREVIEW))+'. Visitors cannot see this yet.</span><button type="button" data-act="unprev">Stop previewing</button></div>':'';
+  return banner+'<section id="top" class="w hero"><div class="hcopy"><p class="mono eyebrow">'+esc(eyebrow)+'</p><h1 class="h1">'+esc(head)+'</h1><p class="hdesc">'+esc(desc)+'</p>'
+    +(cd&&days.length?'<div class="cd mono"><span>New deal in</span><span class="cdn" id="cd">'+hms(secsLeft())+'</span></div>':'')
+    +'<div class="hact">'+(lines.length||combo?'<a class="btn-a mono" '+(linkOk(href)?'href="'+esc(href)+'" target="_blank" rel="noopener noreferrer"':'href="'+esc(href)+'"')+'>Shop the deal &#8599;</a>':'')+(days.length?'<a class="btn-g mono" href="#calendar">All '+days.length+' days</a>':'')+'</div></div>'
+    +(grid?'<div class="hdeal">'+grid+'</div>':'')+'</section>';
+}
+function tile(day,today){
+  var st=day<today?'past':day===today?'now':'next',d=D.days[day],has=d&&d.type;
+  var wd=new Date(day+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}),mo=new Date(day+'T00:00:00Z').toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'});
+  var pill=st==='now'?'Today':st==='past'?'Ended':'Locked',body;
+  if(st==='next'&&!ADM)body='<div class="tq" aria-hidden="true">?</div><p class="tsub mono">Unlocks '+esc(label(day))+'</p>';
+  else if(has)body='<h3 class="tt">'+esc(titleOf(d))+'</h3>'+(st==='next'?'<p class="tsub mono">Hidden from visitors until '+esc(label(day))+'</p>':'');
+  else body='<p class="tsub mono">'+(ADM?'No deal set yet':'No deal')+'</p>';
+  var ad=ADM?'<div class="tbtns mono"><button type="button" data-act="editday" data-day="'+day+'">Edit</button><button type="button" data-act="prev" data-day="'+day+'">Preview</button></div>':'';
+  return '<article class="tile st-'+st+'"><div class="thead"><span class="tnum">'+(+day.slice(8))+'</span><span class="tmeta mono">'+esc(wd)+'<br>'+esc(mo)+'</span><span class="pill mono">'+pill+'</span></div>'+body+ad+'</article>';
+}
+function calendar(today,days){
+  if(!days.length)return '';
+  return '<main id="calendar" class="w sec"><div class="sech"><div><p class="mono lab">'+esc(label(D.start))+' to '+esc(label(D.end))+'</p><h2 class="h2">Every day</h2></div><p class="blurb">'+esc(D.blurb)+'</p></div><div class="cal">'+days.map(function(d){return tile(d,today)}).join('')+'</div></main>';
+}
+function footer(){
+  var t=SITE.t||{};
+  return '<footer class="foot"><div class="w fin"><div class="fmain"><div class="fbig">See you<br>tomorrow.</div><div class="fcols"><div class="fcol"><strong class="mono">Explore</strong><a class="fa" href="index.html#products">'+esc(T('navProducts','Products'))+'</a><a class="fa" href="index.html#discontinued">'+esc(T('navDisc','Discontinued'))+'</a><a class="fa" href="#top">Back to top &#8593;</a></div><div class="fcol"><strong class="mono">Get in touch</strong><a class="fa" href="index.html#contact">'+esc(T('navContact','Contact us'))+'</a></div></div></div><div class="fbot mono"><span>'+esc(t.copy||'\u00A9 2026 Vinay Chips')+'</span><span>'+esc(t.disclaimer||'')+'</span>'+(ADM?'':'<a href="index.html#admin">Admin</a>')+'</div></div></footer>';
+}
+function bar(){
+  return '<div class="abar mono"><div class="abl"><strong>Admin</strong><a href="index.html">Back to site</a></div><div class="abr"><span class="astate" id="a-state"></span><button type="button" data-act="fill">'+(armFill?'Click again to fill':'Fill empty days')+'</button><button type="button" data-act="settings">Schedule settings</button><button type="button" id="a-discard" data-act="discard">Discard</button><button type="button" class="save" id="a-save" data-act="save">Save &amp; publish</button></div></div>';
+}
+function renderView(){
+  applyColors();
+  var v=$('#view');
+  if(!loaded){v.innerHTML='<p class="load mono">Loading deals...</p>';return}
+  var today=nowYmd(),days=dayList(),shown=PREVIEW||today;
+  renderedDay=shown;
+  document.title=D.title+' | Vinay Chips';
+  v.innerHTML=(ADM?bar():'')+'<div class="top mono">'+esc(D.title)+' / a new deal every day</div><div class="dark">'+header()+hero(shown,today,days)+'</div>'+calendar(today,days)+footer();
+  syncBar();
+}
+function setBarH(){var b=document.querySelector('.abar');document.documentElement.style.setProperty('--barh',(b?b.offsetHeight:0)+'px')}
+window.addEventListener('resize',setBarH);
+function syncBar(){setBarH();var s=$('#a-state');if(!s)return;s.textContent=saving?'Publishing...':(dirty?'Unsaved changes':'All changes published');$('#a-save').disabled=!dirty||saving;$('#a-discard').disabled=!dirty||saving}
+function rerender(){var y=window.scrollY;renderView();window.scrollTo(0,y)}
+
+/* ---------- admin panels ---------- */
+function settingsPanel(){
+  var gh=ghCfg(),o=esc(gh.owner||'vinaychips'),r=esc(gh.repo||'vinaychips.github.io');
+  return '<div class="prow"><strong class="mono">Schedule settings</strong><button type="button" data-act="close">Close</button></div>'
+  +'<label>Page title<input type="text" data-s="title" value="'+esc(D.title)+'"></label>'
+  +'<label>Page intro<input type="text" data-s="blurb" value="'+esc(D.blurb)+'"></label>'
+  +'<label>Home page banner text<input type="text" data-s="bannerText" value="'+esc(D.bannerText)+'"></label>'
+  +'<label>First day<input type="date" data-s="start" value="'+esc(D.start)+'"></label>'
+  +'<label>Last day<input type="date" data-s="end" value="'+esc(D.end)+'"></label>'
+  +'<label>Deals change at midnight in (time zone)<input type="text" data-s="tz" value="'+esc(D.tz)+'" placeholder="Europe/London"></label>'
+  +'<label>Price unit<input type="text" data-s="unit" value="'+esc(D.unit)+'" placeholder="Robux"></label>'
+  +'<p class="hint">Type a currency symbol such as £ to show prices like £5. Anything else shows after the number, like 5 Robux.</p>'
+  +'<button type="button" class="go alt" data-act="pull">Load latest from GitHub</button>'
+  +'<p class="hint"><a href="https://github.com/'+o+'/'+r+'/commits/'+esc(gh.branch||'main')+'/discounts.json" target="_blank" rel="noopener noreferrer">See saved versions of discounts.json</a></p>';
+}
+function dayPanel(day){
+  var d=D.days[day]||{},t=typeOf(d.type),h='<div class="prow"><strong class="mono">'+esc(label(day))+'</strong><button type="button" data-act="close">Close</button></div>';
+  h+='<label>Deal type<select data-df="type"><option value="">No deal</option>'+TYPES.map(function(x){return '<option value="'+x.k+'"'+(d.type===x.k?' selected':'')+'>'+esc(x.n)+'</option>'}).join('')+'</select></label>';
+  if(t){
+    t.f.forEach(function(f){var lab=FL[f];if(f==='price')lab=d.type==='bundle'?'Bundle price':'Sale price each';h+='<label>'+esc(lab)+'<input type="number" min="0" step="any" data-df="'+f+'" value="'+esc(d[f]==null?'':d[f])+'"></label>'});
+    var ps=shop();
+    if(t.items==='one'){h+='<label>Free item<select data-df="item0"><option value="">Choose...</option>'+ps.map(function(p){return '<option value="'+esc(p.id)+'"'+((d.items||[])[0]===p.id?' selected':'')+'>'+esc(p.name)+'</option>'}).join('')+'</select></label>'}
+    else if(t.items==='many'){
+      h+='<h4>Items</h4>'+ps.map(function(p){return '<label class="chk"><input type="checkbox" data-di="'+esc(p.id)+'"'+((d.items||[]).indexOf(p.id)>-1?' checked':'')+'> '+esc(p.name)+(pnum(p)!=null?' ('+esc(fmt(pnum(p)))+')':'')+'</label>'}).join('');
+      if(t.any)h+='<p class="hint">Leave everything unticked to apply it to any flavour.</p>';
+      if(d.type==='bundle')h+='<p class="hint">Tick two or more items for the bundle.</p>';
+    }
+    h+='<label>Custom headline (optional)<input type="text" data-df="title" value="'+esc(d.title||'')+'" placeholder="'+esc(titleOf(Object.assign({},d,{title:''})))+'"></label>';
+    h+='<label>Small print (optional)<input type="text" data-df="note" value="'+esc(d.note||'')+'" placeholder="Today only. Gone at midnight."></label>';
+  }
+  h+='<button type="button" class="go alt" data-act="prev" data-day="'+day+'">Preview this day</button><button type="button" class="go alt" data-act="clearday" data-day="'+day+'">Clear this day</button>';
+  return h;
+}
+function renderPanel(){
+  var p=$('#panel');
+  if(!ADM||!PANEL){p.hidden=true;p.innerHTML='';return}
+  p.hidden=false;p.innerHTML=PANEL==='set'?settingsPanel():dayPanel(PANEL);
+}
+
+/* ---------- editing ---------- */
+function touch(){dirty=true;syncBar();clearTimeout(draftTimer);draftTimer=setTimeout(function(){try{ls.set('vc_disc_draft',JSON.stringify({rev:D.rev,d:D}))}catch(e){}},700)}
+function loadDraft(){try{var x=JSON.parse(ls.get('vc_disc_draft')||'null');if(x&&x.d&&x.rev===D.rev){D=Object.assign(clone(DEF),x.d);dirty=true}}catch(e){}}
+function ensureDay(day){if(!D.days[day])D.days[day]={};return D.days[day]}
+function setType(day,v){
+  if(!v){delete D.days[day];touch();rerender();renderPanel();return}
+  var d=ensureDay(day),t=typeOf(v);d.type=v;
+  t.f.forEach(function(f){if(d[f]==null||d[f]==='')d[f]=DV[f]});
+  if(t.items==='none')d.items=[];
+  else if(t.items==='one')d.items=(d.items||[]).slice(0,1);
+  else d.items=d.items||[];
+  touch();rerender();renderPanel();
+}
+function ideas(days){
+  var ps=shop(),out={};if(ps.length<2)return out;
+  var order=['percent_item','percent_all','bogo','bundle','amount_off','multibuy','flat_price','spend_free'];
+  days.forEach(function(day,i){
+    if(D.days[day]&&D.days[day].type)return;
+    var type=order[i%order.length],a=ps[i%ps.length],b=ps[(i+1)%ps.length],pa=pnum(a)||10,pb=pnum(b)||10,d;
+    switch(type){
+      case 'percent_item':d={type:type,pct:20,items:[a.id]};break;
+      case 'percent_all':d={type:type,pct:25,items:[]};break;
+      case 'bogo':d={type:type,items:[a.id]};break;
+      case 'bundle':d={type:type,items:[a.id,b.id],price:rnd((pa+pb)*0.8)};break;
+      case 'amount_off':d={type:type,amt:Math.max(1,rnd(pa*0.25)),items:[a.id]};break;
+      case 'multibuy':d={type:type,buy:2,free:1,items:[]};break;
+      case 'flat_price':d={type:type,price:rnd(pa*0.7),items:[a.id]};break;
+      default:d={type:'spend_free',spend:Math.max(20,rnd(pb*2)),items:[a.id]};
+    }
+    out[day]=d;
+  });
+  return out;
+}
+function problem(){
+  var days=dayList();
+  if(!days.length)return 'Set a valid first and last day in Schedule settings (up to 90 days).';
+  for(var i=0;i<days.length;i++){
+    var d=D.days[days[i]];if(!d||!d.type)continue;var t=typeOf(d.type),lb=label(days[i]),n=(d.items||[]).filter(P).length;
+    if((d.type==='percent_item'||d.type==='percent_all')&&!(+d.pct>0&&+d.pct<=100))return lb+': percent off must be between 1 and 100.';
+    if(d.type==='amount_off'&&!(+d.amt>0))return lb+': enter an amount off.';
+    if((d.type==='bundle'||d.type==='flat_price')&&!(d.price!==''&&+d.price>=0))return lb+': enter a price.';
+    if(d.type==='multibuy'&&!(+d.buy>0&&+d.free>0))return lb+': enter how many to buy and how many are free.';
+    if(d.type==='spend_free'&&!(+d.spend>0))return lb+': enter how much to spend.';
+    if(t.items==='many'&&!t.any&&!n)return lb+': tick at least one item.';
+    if(d.type==='bundle'&&n<2)return lb+': tick two or more items for the bundle.';
+    if(t.items==='one'&&!n)return lb+': choose the free item.';
+  }
+  return '';
+}
+
+/* ---------- GitHub ---------- */
+function ghCfg(){try{return JSON.parse(ls.get('vc_gh')||'{}')}catch(e){return {}}}
+function ghCtx(){
+  var c=ghCfg(),o=(c.owner||'vinaychips').trim(),r=(c.repo||'vinaychips.github.io').trim(),b=(c.branch||'main').trim(),t=(c.token||'').trim();
+  return {owner:o,repo:r,branch:b,token:t,url:'https://api.github.com/repos/'+encodeURIComponent(o)+'/'+encodeURIComponent(r)+'/contents/discounts.json',H:{'Authorization':'Bearer '+t,'Accept':'application/vnd.github.object+json','X-GitHub-Api-Version':'2022-11-28'}};
+}
+function b64text(b){var s=atob(String(b).replace(/\s/g,'')),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new TextDecoder().decode(u)}
+function b64utf8(str){var u=new TextEncoder().encode(str),s='',CH=0x8000;for(var i=0;i<u.length;i+=CH)s+=String.fromCharCode.apply(null,u.subarray(i,i+CH));return btoa(s)}
+async function ghRead(x){
+  var q=x.url+'?ref='+encodeURIComponent(x.branch),g=await fetch(q,{headers:x.H,cache:'no-store'});
+  if(g.status===404)return null;
+  if(!g.ok)throw {status:g.status};
+  var j=await g.json(),text='';
+  if(j.content&&j.encoding==='base64')text=b64text(j.content);
+  else{var r=await fetch(q,{headers:Object.assign({},x.H,{'Accept':'application/vnd.github.raw+json'}),cache:'no-store'});if(!r.ok)throw {status:r.status};text=await r.text()}
+  return {sha:j.sha,text:text};
+}
+function parseD(t){try{var o=JSON.parse(t);return o&&typeof o==='object'&&o.days?o:null}catch(e){return null}}
+function adopt(o){D=Object.assign(clone(DEF),o);if(!D.days||typeof D.days!=='object')D.days={};PUBD=JSON.stringify(D);dirty=false;ls.del('vc_disc_draft')}
+async function pull(manual){
+  var x=ghCtx();
+  if(!x.token){if(manual)toast('Add your GitHub token first: open the home page, log in to Admin and use Site settings.');return}
+  try{
+    var f=await ghRead(x);
+    if(!f){if(manual)toast('No discounts.json saved yet. Press Save & publish to create it.');return}
+    var o=parseD(f.text);
+    if(!o){if(manual)toast('Could not read the saved deals.');return}
+    var newer=(o.rev||0)>(D.rev||0);
+    if(!manual&&dirty){if(newer)toast('GitHub has newer deals than this page. Open Schedule settings and press "Load latest from GitHub".');return}
+    if(manual||newer){adopt(o);rerender();renderPanel();toast(newer?'Loaded your latest saved deals from GitHub.':'Already up to date.')}
+  }catch(e){if(manual)toast('Could not reach GitHub. Check your connection and token.')}
+}
+async function save(){
+  if(saving||!dirty)return;
+  var pr=problem();if(pr){toast(pr);return}
+  var x=ghCtx();
+  if(!x.token){toast('Add your GitHub token first: open the home page, log in to Admin and use Site settings.');return}
+  saving=true;syncBar();
+  var before=D.rev||0;
+  try{
+    var cur=await ghRead(x);
+    if(cur){var o=parseD(cur.text);if(o&&(o.rev||0)>before){saving=false;syncBar();toast('GitHub has newer deals than this page, so nothing was overwritten. Open Schedule settings, press "Load latest from GitHub", then redo your edit.');return}}
+    D.rev=before+1;
+    var body={message:'Update Discounts December',content:b64utf8(JSON.stringify(D,null,2)+'\n'),branch:x.branch};
+    if(cur)body.sha=cur.sha;
+    var r=await fetch(x.url,{method:'PUT',headers:Object.assign({},x.H,{'Accept':'application/vnd.github+json','Content-Type':'application/json'}),body:JSON.stringify(body)});
+    if(!r.ok)throw {status:r.status};
+    var j={};try{j=await r.json()}catch(e){}
+    var sh=j&&j.commit&&j.commit.sha?j.commit.sha.slice(0,7):'';
+    PUBD=JSON.stringify(D);dirty=false;ls.del('vc_disc_draft');
+    toast('Saved to GitHub'+(sh?' (commit '+sh+')':'')+'. Visitors see it once the site redeploys, usually 1 to 2 minutes.');
+  }catch(e){
+    D.rev=before;var st=e&&e.status;
+    if(st===401)toast('GitHub rejected the token. It may be wrong or expired.');
+    else if(st===403||st===404)toast('The token cannot write to '+x.owner+'/'+x.repo+'. Check the names and that it has Contents: read and write.');
+    else if(st===409||st===422)toast('The file changed on GitHub meanwhile. Press "Load latest from GitHub" in Schedule settings and try again.');
+    else toast('Could not reach GitHub. Check your connection and try again.');
+  }
+  saving=false;syncBar();
+}
+
+/* ---------- events ---------- */
+var acts={
+  settings:function(){PANEL=PANEL==='set'?null:'set';renderPanel()},
+  close:function(){PANEL=null;renderPanel()},
+  editday:function(b){PANEL=b.dataset.day;renderPanel()},
+  prev:function(b){PREVIEW=b.dataset.day;rerender();window.scrollTo(0,0);PANEL=null;renderPanel()},
+  unprev:function(){PREVIEW=null;rerender()},
+  clearday:function(b){delete D.days[b.dataset.day];touch();rerender();renderPanel()},
+  fill:function(){
+    if(!armFill){armFill=true;rerender();setTimeout(function(){armFill=false;if($('#a-state'))rerender()},3500);return}
+    armFill=false;var add=ideas(dayList()),n=Object.keys(add).length;
+    if(!n){rerender();toast(shop().length<2?'Add at least two products on the home page first.':'Every day already has a deal.');return}
+    Object.keys(add).forEach(function(k){D.days[k]=add[k]});touch();rerender();toast('Filled '+n+' empty day'+(n>1?'s':'')+' with ideas. Check them, then Save & publish.');
+  },
+  discard:function(){D=Object.assign(clone(DEF),JSON.parse(PUBD));dirty=false;ls.del('vc_disc_draft');PANEL=null;rerender();renderPanel();toast('Changes discarded.')},
+  save:function(){return save()},
+  pull:function(){return pull(true)}
+};
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]');
+  if(b){e.preventDefault();var f=acts[b.dataset.act];if(f)Promise.resolve(f(b)).catch(function(){});return}
+});
+document.addEventListener('input',function(e){
+  if(!ADM)return;var t=e.target;
+  if(t.matches('[data-s]')){
+    var k=t.dataset.s,v=t.value;
+    if(k==='tz'){var ok=!v||validTz(v);t.classList.toggle('bad',!ok);if(!ok)return}
+    D[k]=v;touch();rerender();
+  }else if(t.matches('[data-df]')&&t.tagName==='INPUT'){
+    var day=PANEL,d=ensureDay(day),f=t.dataset.df;
+    d[f]=(t.type==='number')?(t.value===''?'':+t.value):t.value;touch();rerender();
+  }
+});
+document.addEventListener('change',function(e){
+  if(!ADM)return;var t=e.target;
+  if(t.matches('select[data-df="type"]'))setType(PANEL,t.value);
+  else if(t.matches('select[data-df="item0"]')){var d=ensureDay(PANEL);d.items=t.value?[t.value]:[];touch();rerender()}
+  else if(t.matches('[data-di]')){var d2=ensureDay(PANEL),a=d2.items||[],i=a.indexOf(t.dataset.di);if(t.checked&&i<0)a.push(t.dataset.di);if(!t.checked&&i>-1)a.splice(i,1);d2.items=a;touch();rerender();renderPanel()}
+});
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+
+/* countdown + day rollover */
+setInterval(function(){
+  if(!loaded)return;
+  var c=$('#cd');
+  if(!PREVIEW&&nowYmd()!==renderedDay){renderView();return}
+  if(c)c.textContent=hms(secsLeft());
+},1000);
+
+/* ---------- load ---------- */
+async function boot(){
+  var pub=async function(path){try{var r=await fetch(path+'?v='+Date.now(),{cache:'no-store'});return r.ok?await r.text():''}catch(e){return ''}};
+  var siteTxt=await pub('index.html'),m=new RegExp('<scr'+'ipt id="state" type="application/json">([\\s\\S]*?)</scr'+'ipt>').exec(siteTxt);
+  if(m){try{var st=JSON.parse(m[1]);SITE.products=Array.isArray(st.products)?st.products:[];SITE.c=st.c||{};SITE.t=st.t||{};ls.set('vc_theme',JSON.stringify(SITE.c))}catch(e){}}
+  var o=null,x=ghCtx();
+  if(ADM&&x.token){try{var f=await ghRead(x);if(f)o=parseD(f.text)}catch(e){}}
+  if(!o){var jt=await pub('discounts.json');if(jt)o=parseD(jt)}
+  if(o)adopt(o);
+  if(ADM)loadDraft();
+  loaded=true;renderView();renderPanel();
+  if(location.hash==='#calendar'){var el=$('#calendar');if(el)el.scrollIntoView()}
+}
+boot();
+})();
+</script>
+</body>
+</html>
