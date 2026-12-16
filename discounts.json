@@ -1,0 +1,118 @@
+{
+  "rev": 1,
+  "title": "Discounts December",
+  "blurb": "A new deal every day. Come back daily to unlock the next one.",
+  "bannerText": "Discounts December is On! Click here to see it",
+  "start": "2026-12-16",
+  "end": "2026-12-31",
+  "tz": "Europe/London",
+  "unit": "Robux",
+  "days": {
+    "2026-12-16": {
+      "type": "percent_item",
+      "pct": 20,
+      "items": [
+        "p6"
+      ]
+    },
+    "2026-12-17": {
+      "type": "percent_all",
+      "pct": 25,
+      "items": []
+    },
+    "2026-12-18": {
+      "type": "bogo",
+      "items": [
+        "p3"
+      ]
+    },
+    "2026-12-19": {
+      "type": "bundle",
+      "items": [
+        "p4",
+        "p5"
+      ],
+      "price": 60
+    },
+    "2026-12-20": {
+      "type": "amount_off",
+      "amt": 11,
+      "items": [
+        "p5"
+      ]
+    },
+    "2026-12-21": {
+      "type": "multibuy",
+      "buy": 2,
+      "free": 1,
+      "items": []
+    },
+    "2026-12-22": {
+      "type": "flat_price",
+      "price": 55,
+      "items": [
+        "p7"
+      ]
+    },
+    "2026-12-23": {
+      "type": "spend_free",
+      "spend": 230,
+      "items": [
+        "pmx1rbg4z"
+      ]
+    },
+    "2026-12-24": {
+      "type": "percent_item",
+      "pct": 20,
+      "items": [
+        "pmx3u0pxu"
+      ]
+    },
+    "2026-12-25": {
+      "type": "percent_all",
+      "pct": 50,
+      "items": []
+    },
+    "2026-12-26": {
+      "type": "bogo",
+      "items": [
+        "pmxgnvm1f"
+      ]
+    },
+    "2026-12-27": {
+      "type": "bundle",
+      "items": [
+        "p1",
+        "p2"
+      ],
+      "price": 12
+    },
+    "2026-12-28": {
+      "type": "amount_off",
+      "amt": 1,
+      "items": [
+        "p2"
+      ]
+    },
+    "2026-12-29": {
+      "type": "multibuy",
+      "buy": 2,
+      "free": 1,
+      "items": []
+    },
+    "2026-12-30": {
+      "type": "flat_price",
+      "price": 21,
+      "items": [
+        "p4"
+      ]
+    },
+    "2026-12-31": {
+      "type": "spend_free",
+      "spend": 120,
+      "items": [
+        "p5"
+      ]
+    }
+  }
+}
